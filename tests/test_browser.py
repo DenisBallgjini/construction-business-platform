@@ -31,6 +31,8 @@ def test_journey(app, width):
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
 
         def fits():
+            # Navigation can finish before the stylesheet is applied.
+            page.wait_for_load_state("load")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
 
         page.goto(url)
