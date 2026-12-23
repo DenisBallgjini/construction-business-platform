@@ -1,0 +1,3 @@
+{% macro choose(name,label,options,selected='',blank='') %}
+  <label>{{ label }}<select name="{{ name }}" {% if name!='status' %}required{% endif %}>{% if blank %}<option value="">{{ blank }}</option>{% endif %}{% for k in options %}<option {% if selected==k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+{% endmacro %}

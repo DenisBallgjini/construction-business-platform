@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: partners-construction-preview
+    runtime: python
+    plan: free
+    autoDeploy: false
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT preview:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PRODUCTION
+        value: "1"
+      - key: HTTPS
+        value: "1"

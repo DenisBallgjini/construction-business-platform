@@ -1,56 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <title>Messages</title>
-
-    <link rel="stylesheet" href="/static/css/style.css">
-
-</head>
-
-<body>
-
-<div class="navbar">
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/portfolio">Portfolio</a>
-    <a href="/contact">Contact</a>
-</div>
-
-<section class="services">
-
-    <h2>Submitted Messages</h2>
-
-    <div class="service-cards">
-
-        {% for message in messages %}
-
-        <div class="card">
-
-            <h3>
-                {{ message[1] }} {{ message[2] }}
-            </h3>
-
-            <p>
-                <strong>Country:</strong>
-                {{ message[3] }}
-            </p>
-
-            <p>
-             <p>
-        <strong>Submitted:</strong>
-        {{ message[5] }}
-            </p>
-            </p>
-
-        </div>
-
-        {% endfor %}
-
+{% extends "base.html" %}{% from 'forms.html' import choose %}{% block title %}Dashboard{% endblock %}{% block body %}
+<section>
+  <div class="row">
+    <small>Staff / Dashboard</small><a href="#projects">Manage projects ↓</a>
+    <form method="post" action="/admin/logout">
+      {{ csrf() }}<button>Sign out</button>
+    </form>
+  </div>
+  <h1>Enquiries</h1>
+  <div class="stats">{% for k in statuses %}<div>{{ k }}<h2 class="minor">{{ counts.get(k,0) }}</h2></div>{% endfor %}</div>
+  {% set q = request.args.get('q','') %}{% set status = request.args.get('status','') %}
+  <form class="actions">
+    <label>
+      Search<input type="search" name="q" value="{{ q }}" maxlength="100"></label>{{ choose('status','Status',statuses,status,'All statuses') }}<button class="btn">Filter</button>
+    <a href="{{ url_for('admin.export',q=q,status=status) }}">Export CSV ↗</a>
+  </form>
+  {% for r in rows %}<details><summary>{{ r.name }} · {{ r.category }} · {{ r.status }} · {{ r.created.strftime("%d %b %Y") }}</summary>
+    <div class="split">
+      <div>
+        <h2 class="minor">{{ r.location }}</h2>
+        <p>{{ r.project }} • {{ r.budget }} • {{ r.start or 'Flexible' }}</p>
+        <p>{{ r.details }}</p>
+        <p>{{ r.email }} {{ r.phone }}</p>
+      </div>
+      <form method="post" action="/admin/enquiry/{{ r.id }}">
+        {{ csrf() }}{{ choose('status','Status',statuses,r.status) }}
+        <label>
+          Internal notes<textarea name="notes"
+                                  rows="3"
+                                  maxlength="5000">{{ r.notes }}</textarea></label><button class="btn">Save changes</button>
+      </form>
     </div>
-
+    </details>
+  {% else %}<p>No matching enquiries.</p>{% endfor %}
+  {% for page in rows.iter_pages() %}{% if page %}<a href="{{ url_for('admin.dashboard',page=page,q=q,status=status) }}">{{ page }}</a>{% else %}…{% endif %}{% endfor %}
 </section>
-
-</body>
-</html>
+<section id="projects">
+  <div class="row">
+    <h2>Projects</h2>
+    <a class="btn" href="/admin/projects/new">Add project</a>
+  </div>
+  {% for p in projects %}<a class="service"
+                            href="/admin/projects/{{ p.id }}">{{ p.title }}<span>Edit ↗</span></a>{% endfor %}</section>{% endblock %}

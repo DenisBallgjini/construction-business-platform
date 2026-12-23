@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% from 'forms.html' import choose %}{% block title %}Project editor{% endblock %}{% block body %}
+<section class="narrow">
+  <a href="/admin#projects">← Projects</a>
+  <h1 class="minor">{{ 'Edit' if item.id else 'Add' }} project</h1>
+  <form method="post" enctype="multipart/form-data" class="panel">
+    {{ csrf() }}
+    {% for k in ['title','location'] %}<label>{{ k|capitalize }}<input required
+                                                                       maxlength="100"
+                                                                       name="{{ k }}"
+                                                                       value="{{ request.form.get(k,item[k] or '') }}"></label>{% endfor %}
+    {{ choose('category','Service',categories,request.form.get('category',item.category)) }}
+    <label>
+      Scope<textarea rows="5"
+                     name="description"
+                     maxlength="2000"
+                     required>{{ request.form.get('description',item.description or '') }}</textarea>
+    </label>
+    {% for p in item.photos %}
+      <div class="row">
+        <img class="mini" src="{{ photo(p.file,true) }}" alt="{{ p.alt }}">
+        <label>Cover<input type="radio"
+                           name="cover"
+                           value="{{ p.file }}"
+                           {% if loop.first %}checked{% endif %}></label>
+        <label>
+          Remove<input type="checkbox" name="remove" value="{{ p.file }}">
+        </label>
+      </div>
+      <label>Photo description<input name="alt_{{ p.file }}" value="{{ p.alt }}" maxlength="160"></label>{% endfor %}
+    <label>Add a photo (JPEG, PNG or WebP, under 12 MB)<input type="file"
+                                                              name="image"
+                                                              accept="image/jpeg,image/png,image/webp"
+                                                              {% if not item.id %}required{% endif %}></label>
+    <label>Describe the new photo<input name="alt" maxlength="160" {% if not item.id %}required{% endif %}></label>
+    <label><input type="checkbox"
+                  name="comparison"
+                  {% if item.comparison %}checked{% endif %}> First two images are a verified before / after pair</label>
+    <button class="btn">Save project</button>
+  </form>
+  {% if item.id %}<details><summary>Delete this project</summary><form method="post" action="/admin/projects/{{ item.id }}/delete">{{ csrf() }}<label><input required type="checkbox"> Remove project and uploaded photos permanently</label><button class="btn">Confirm deletion</button></form></details>{% endif %}</section>{% endblock %}

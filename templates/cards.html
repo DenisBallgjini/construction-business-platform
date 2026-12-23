@@ -1,0 +1,11 @@
+<div class="grid">
+  {% for p in projects %}
+    {% set pic = p.photos[0] %}
+    <a class="card" href="/portfolio/{{ p.id }}">
+      <div>
+        <img loading="lazy" src="{{ photo(pic.file,true) }}" alt="{{ pic.alt }}">
+      </div>
+      <small>{{ p.category }} / {{ p.location }}</small>
+      {% if request.endpoint=="site.portfolio" %}<h2 class="minor">{{ p.title }} ↗</h2>{% else %}<h3>{{ p.title }} ↗</h3>{% endif %}
+    </a>
+  {% else %}<p>No projects in this selection. <a href="/portfolio">Browse all work</a></p>{% endfor %}</div>

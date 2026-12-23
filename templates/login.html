@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Staff sign-in{% endblock %}{% block body %}<section class="narrow"><h1 class="minor">Staff sign-in</h1><form class="panel" method="post">{{ csrf() }}<label>Password<input type="password"
+                                                                                                                                                                                                       name="password"
+                                                                                                                                                                                                       autocomplete="current-password"
+                                                                                                                                                                                                       maxlength="1024"
+                                                                                                                                                                                                       required></label><button class="btn">Sign in</button></form></section>{% endblock %}

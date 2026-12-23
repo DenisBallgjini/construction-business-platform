@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}London renovations & construction{% endblock %} | Partners Construction LTD</title>
+    <meta name="description"
+          content="{% block description %}Explore London renovation projects, from kitchens to complete interiors, and request a project quote from Partners Construction LTD.{% endblock %}">
+    {% if config.DEMO or request.blueprint=="admin" %}<meta name="robots" content="noindex,nofollow">{% endif %}
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/animations.js" defer></script>
+  </head>
+  {% macro csrf() %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% endmacro %}
+  {% macro brand() %}<a class="brand" href="/"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path fill="currentColor" d="M1 39V13L21 2l20 11v26h-6V17L21 9 7 17v22zm11 0V20l9-5 9 5v19h-6V24l-3-2-3 2v15z" /></svg><span>Partners<small>Construction LTD</small></span></a>{% endmacro %}
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      {{ brand() }}
+      <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+      <nav id="nav">
+        {% for path,label in [('/','Home'),('/portfolio','Our work'),('/about','About'),('/contact','Request a quote')] %}
+          <a {% if request.path==path %}aria-current="page"{% endif %}
+             {% if loop.last %}class="btn"{% endif %}
+             href="{{ path }}">{{ label }}{% if loop.last %} ↗{% endif %}</a>{% endfor %}</nav></header>
+      {% if config.DEMO %}<aside>Portfolio demo · Illustrative projects. Use fictional details only.</aside>{% endif %}
+      <main id="main">
+        {% for message in get_flashed_messages() %}<p role="alert" class="notice">{{ message }}</p>{% endfor %}
+        {% block body %}{% endblock %}
+      </main>
+      <footer>{{ brand() }}<span>London, UK</span><a href="/portfolio">Our work</a><a href="/contact">Enquiries ↗</a>{% if not config.PREVIEW %}<a href="/admin">Staff</a>{% endif %}</footer>
+    </body>
+  </html>

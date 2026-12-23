@@ -1,168 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-<title>Partners Construction LTD</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/static/css/style.css">
-<div class="navbar">
-  <a href="/">Home</a>
-  <a href="/about">About</a>
-  <a href="/portfolio">Portfolio</a>
-  <a href="/contact">Contact</a>
-</div>
-</head>
-
-<body>
-  <div class="navbar">
-  <a href="/">Home</a>
-  <a href="/about">About</a>
-  <a href="/portfolio">Portfolio</a>
-  <a href="/contact">Contact</a>
-</div>
-
-<section class="hero">
-    <div class="hero-overlay">
-        <h1>Premium Construction & Renovation Services</h1>
-
-        <p>
-            Transforming homes and commercial spaces across London
-            with quality craftsmanship and modern design.
-        </p>
-
-        <a href="/portfolio" class="hero-button">
-            View Our Work
-        </a>
+{% extends "base.html" %}
+{% block body %}
+  <div class="hero">
+    <img src="{{ photo('15.webp') }}"
+         fetchpriority="high"
+         alt="Green kitchen with pendant lighting and a herringbone floor">
+    <div>
+      <small>Residential construction · London</small>
+      <h1>
+        London homes,
+        <br>
+        <em>carefully built.</em>
+      </h1>
+      <p>From a new kitchen to a whole-house renovation, explore the details that shape a home.</p>
+      <div class="actions"><a class="btn"
+                              href="/portfolio">Explore our work ↗</a><a href="/contact">Request a quote →</a></div>
     </div>
-</section>
-
-<section class="services reveal">
-
-    <h2>Our Services</h2>
-
-    <div class="service-cards">
-
-        <div class="card">
-            <h3>Home Renovation</h3>
-            <p>
-                Complete property renovations with modern finishes
-                and high-quality craftsmanship.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Extensions & Loft Conversions</h3>
-            <p>
-                Expanding living spaces with functional and stylish
-                construction solutions.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Commercial Projects</h3>
-            <p>
-                Professional construction services for offices,
-                commercial buildings, and business spaces.
-            </p>
-        </div>
-
+  </div>
+  <section>
+    <div class="row">
+      <div>
+        <small>01 / Portfolio</small>
+        <h2>Selected work</h2>
+      </div>
+      <a href="/portfolio">All projects ↗</a>
     </div>
-
-</section>
-
-<section class="featured-projects">
-
-    <h2>Featured Projects</h2>
-
-    <div class="project-grid">
-
-        <div class="project-item">
-            <img src="/static/images/img/portfolio/1.JPG">
-
-            <h3>Modern Home Renovation</h3>
-
-            <p>
-                Complete interior transformation with modern finishes
-                and open-space design.
-            </p>
-        </div>
-
-        <div class="project-item">
-            <img src="/static/images/img/portfolio/7.JPG">
-
-            <h3>Kitchen Extension</h3>
-
-            <p>
-                Spacious and modern kitchen extension project
-                completed in North London.
-            </p>
-        </div>
-
-        <div class="project-item">
-            <img src="/static/images/img/portfolio/15.JPG">
-
-            <h3>Commercial Office Space</h3>
-
-            <p>
-                Professional office renovation with premium materials
-                and clean architectural design.
-            </p>
-        </div>
-
+    {% include "cards.html" %}
+  </section>
+  <section class="dark split">
+    <div>
+      <small>02 / Services</small>
+      <h2>What we do</h2>
+      <a href="/about">How we work ↗</a>
     </div>
-
-</section>
-
-<section class="stats-section">
-
-    <div class="stat-box">
-        <h2>250+</h2>
-        <p>Projects Completed</p>
-    </div>
-
-    <div class="stat-box">
-        <h2>15+</h2>
-        <p>Years Experience</p>
-    </div>
-
-    <div class="stat-box">
-        <h2>100%</h2>
-        <p>Client Satisfaction</p>
-    </div>
-
-    <div class="stat-box">
-        <h2>40+</h2>
-        <p>Professional Builders</p>
-    </div>
-
-</section>
-
-<footer class="footer">
-
-    <div class="footer-content">
-
-        <h2>Partners Construction LTD</h2>
-
-        <p>
-            Premium construction and renovation services across London.
-        </p>
-
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/portfolio">Portfolio</a>
-            <a href="/contact">Contact</a>
-        </div>
-
-        <p class="copyright">
-            © 2026 Partners Construction LTD. All rights reserved.
-        </p>
-
-    </div>
-
-</footer>
-
-<script src="/static/js/animations.js"></script>
-
-</body>
-</html>
-
+    <div>{% for kind in categories %}<a class="service"
+                                        href="/portfolio?type={{ kind }}">{{ kind }} <span>↗</span></a>{% endfor %}</div></section>
+  {% include "cta.html" %}
+{% endblock %}

@@ -1,0 +1,13 @@
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+instance/
+*.code-workspace
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+playwright-report/

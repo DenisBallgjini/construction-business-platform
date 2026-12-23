@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ item.title }}{% endblock %}{% block description %}{{ item.description|truncate(155) }}{% endblock %}{% block body %}
+<section>
+  <a href="/portfolio">← Our work</a>
+  <h1>{{ item.title }}</h1>
+  <small>{{ item.category }} / {{ item.location }}</small>
+  <div class="row">
+    <p>{{ item.description }}</p>
+    <a class="btn" href="/contact?project={{ item.id }}">Ask about similar work ↗</a>
+  </div>
+  <div class="gallery">{% for pic in item.photos %}<a href="{{ photo(pic.file) }}"><img src="{{ photo(pic.file) }}"
+                                                                                        alt="{{ pic.alt }}"
+                                                                                        {% if not loop.first %}loading="lazy"{% endif %}>{% if item.comparison and loop.index<=2 %}<strong>{{ 'Before' if loop.first else 'After' }}</strong>{% endif %}</a>{% endfor %}</div>
+  <dialog aria-label="Project photos">
+    <img alt="">
+    <div class="row">
+      <button data-shift="-1">← Previous</button><button data-close>Close</button><button data-shift="1">Next →</button>
+    </div>
+  </dialog>
+</section>{% if projects %}<section><h2>More work</h2>{% include "cards.html" %}</section>{% endif %}{% endblock %}
